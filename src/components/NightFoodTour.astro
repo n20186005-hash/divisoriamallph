@@ -1,0 +1,65 @@
+---
+const tourUrl = 'https://www.viator.com/tours/Luzon/Manila-Chinatown-Nighttime-Tour-by-Tuk-Tuk/d26182-347790P17?pid=P00339361&mcid=42383&medium=link&campaign=divisoriamallph-night-food-tour';
+---
+
+<section class="night-food-tour" aria-labelledby="night-food-tour-title">
+  <h2 id="night-food-tour-title">Optional paid evening tour</h2>
+  <p>
+    The Manila Chinatown Nighttime Tour by Tuk-Tuk is a guided evening trip through Divisoria
+    Market and Binondo with a street-food experience. It runs separately from the free
+    self-guided walk above. The price covers the evening tour, so check the listing for the
+    itinerary and what’s included. For daytime access to the Divisoria Mall building, check
+    directly with the mall.
+  </p>
+  <a class="btn tour-button" href={tourUrl} rel="sponsored" aria-describedby="night-food-tour-disclosure">
+    Check tour details on Viator
+  </a>
+  <p id="night-food-tour-disclosure" class="tour-disclosure">
+    We may earn a commission if you book through this link. Viator handles the booking and
+    payment on its website.
+  </p>
+  <p class="tour-privacy">
+    Privacy: If you follow the link, Viator may use referral information and cookies to attribute
+    your visit or booking. Viator’s privacy policy applies to the personal and payment details
+    you share there.
+  </p>
+</section>
+
+<style>
+  .night-food-tour {
+    margin: 32px 0;
+    padding: clamp(18px, 4vw, 28px);
+    border: 2px solid var(--ink);
+    background: var(--paper-2);
+    box-shadow: 6px 6px 0 var(--mint);
+  }
+
+  h2 {
+    margin: 0;
+    font: bold 1.65rem Georgia, serif;
+    letter-spacing: -.02em;
+  }
+
+  p { margin: 12px 0; }
+
+  .tour-button {
+    padding: 10px 18px;
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+  }
+
+  .tour-button:hover { background: var(--ink); }
+
+  .tour-button:focus-visible {
+    outline: 3px solid var(--pink-dark);
+    outline-offset: 3px;
+  }
+
+  .tour-disclosure, .tour-privacy { font-size: .9rem; }
+  .tour-privacy { margin-bottom: 0; }
+
+  @media (max-width: 560px) {
+    .tour-button { width: 100%; }
+  }
+</style>
