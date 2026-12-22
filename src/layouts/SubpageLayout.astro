@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
 import { SITE, TOPICS, type Topic } from '../data/topics';
 
 interface Props {
@@ -134,6 +135,7 @@ const jsonLd = {
           stall status change — confirm on the day. Use the <a href="/">main guide</a> for the
           full Tagalog overview.
         </p>
+        <AnalyticsPreferences language="en" />
       </div>
     </footer>
   </body>

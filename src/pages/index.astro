@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
 import { SITE_NAME, site } from '../data/site';
 import { TOPICS, CLUSTERS } from '../data/topics';
 
@@ -111,13 +112,6 @@ const faqData = {
     <title>{title}</title>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(placeData)}></script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(faqData)}></script>
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
   </head>
   <body>
     <header class="site-header">
@@ -430,8 +424,9 @@ const faqData = {
         </div>
         <div class="footer-badge">Made for Manila explorers</div>
         <div>
-          <p>Privacy: Gumagamit ang pahinang ito ng Google Analytics, Google Maps embed at mga kaugnay na serbisyo ng Google. Maaaring maproseso ang datos ng browser at pagbisita o cookies ayon sa <a href="https://policies.google.com/privacy" rel="external">patakaran ng Google</a>. Gamitin ang browser privacy controls para pamahalaan ang cookies. Ang correction email ay boluntaryong pakikipag-ugnayan; huwag magpadala ng sensitibong impormasyon.</p>
+          <p>Privacy: Hiwalay sa opsyonal na analytics ang naka-embed na Google Maps. Maaaring maproseso ng Maps ang datos ng browser at pagbisita o gumamit ng cookies ayon sa <a href="https://policies.google.com/privacy" rel="external">patakaran ng Google</a>. Ang correction email ay boluntaryong pakikipag-ugnayan. Huwag magpadala ng sensitibong impormasyon.</p>
           <p>May affiliate link sa gabay sa pagkain sa Binondo. Kapag binuksan mo iyon, maaaring gumamit ang Viator ng impormasyon tungkol sa referral at cookies para matukoy kung saan galing ang pagbisita o booking. Maaaring kumita ng komisyon ang gabay kapag nag-book ka sa link. Sa website ng Viator ginagawa ang booking at pagbabayad, at ang patakaran sa privacy ng Viator ang umiiral sa datos na ibinibigay mo roon.</p>
+          <AnalyticsPreferences language="fil" />
         </div>
       </div>
     </footer>

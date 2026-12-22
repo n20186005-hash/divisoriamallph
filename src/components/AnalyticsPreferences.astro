@@ -1,0 +1,185 @@
+---
+interface Props {
+  language: 'en' | 'fil';
+}
+
+const { language } = Astro.props;
+const copy = language === 'fil' ? {
+  title: 'Mga setting ng analytics',
+  description: 'Opsyonal ang Google Analytics. Kapag pinayagan mo ito, gumagamit ito ng cookies para masukat ang mga pagbisita. Tinatandaan ng browser ang iyong pinili para sa gabay na ito. Maaari mo itong i-off dito anumang oras para burahin ang mga analytics cookie ng gabay.',
+  allow: 'Payagan ang analytics',
+  deny: 'Huwag payagan ang analytics',
+  withdraw: 'I-off ang analytics',
+  on: 'Naka-on ang analytics.',
+  off: 'Naka-off ang analytics.',
+  unavailable: 'Naka-off ang analytics. Hindi mai-save ng browser ang iyong pinili.',
+  privacy: 'Patakaran sa privacy ng Google',
+} : {
+  title: 'Analytics settings',
+  description: 'Google Analytics is optional. If you allow it, it uses cookies to count visits. Your browser remembers your choice for this guide. You can turn it off here at any time to remove the guide’s analytics cookies.',
+  allow: 'Allow analytics',
+  deny: 'Don’t allow analytics',
+  withdraw: 'Turn off analytics',
+  on: 'Analytics is on.',
+  off: 'Analytics is off.',
+  unavailable: 'Analytics is off. Your browser could not save your choice.',
+  privacy: 'Google’s privacy policy',
+};
+---
+
+<section class="analytics-preferences" aria-labelledby="analytics-settings-title">
+  <h2 id="analytics-settings-title">{copy.title}</h2>
+  <p>{copy.description} <a href="https://policies.google.com/privacy" rel="external">{copy.privacy}</a></p>
+  <div data-analytics-preferences data-on={copy.on} data-off={copy.off} data-unavailable={copy.unavailable} hidden>
+    <div class="analytics-actions">
+      <button type="button" data-analytics-choice="granted">{copy.allow}</button>
+      <button type="button" data-analytics-choice="denied" data-deny={copy.deny} data-withdraw={copy.withdraw}>{copy.deny}</button>
+    </div>
+    <p data-analytics-status role="status"></p>
+  </div>
+</section>
+
+<script>
+  const measurementId = 'G-HXM22WWPKP';
+  const preferenceKey = 'divisoria-analytics-preference';
+  const disableKey = `ga-disable-${measurementId}` as const;
+  const analyticsWindow = window as Window & {
+    [disableKey]?: boolean;
+    dataLayer?: IArguments[];
+  };
+  let tag: HTMLScriptElement | undefined;
+  let tagLoaded = false;
+  let configured = false;
+
+  function readPreference() {
+    try {
+      return localStorage.getItem(preferenceKey);
+    } catch {
+      return null;
+    }
+  }
+
+  function clearAnalyticsCookies() {
+    const names = document.cookie.split(';').map((cookie) => cookie.split('=')[0].trim());
+    const paths = new Set(['/']);
+    const parts = location.pathname.split('/').filter(Boolean);
+    for (let index = 1; index <= parts.length; index++) {
+      const path = '/' + parts.slice(0, index).join('/');
+      paths.add(path);
+      paths.add(path + '/');
+    }
+    // Google Analytics uses the site root by default and can write to a parent domain.
+    const domains = location.hostname.split('.').map((_, index, labels) => labels.slice(index).join('.'));
+    for (const name of names.filter((name) => /^(_ga(?:_|$)|_gid$|_gat(?:_|$))/.test(name))) {
+      for (const path of paths) {
+        const expired = `${name}=; Path=${path}; Max-Age=0`;
+        document.cookie = expired;
+        for (const domain of domains) document.cookie = `${expired}; Domain=${domain}`;
+      }
+    }
+  }
+
+  function gtag(..._command: unknown[]) {
+    (analyticsWindow.dataLayer ??= []).push(arguments);
+  }
+
+  function configureTag() {
+    if (!tagLoaded || configured || readPreference() !== 'granted' || analyticsWindow[disableKey]) return;
+    configured = true;
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+    gtag('js', new Date());
+    gtag('config', measurementId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  }
+
+  function loadTag() {
+    if (tag) return;
+    analyticsWindow.dataLayer ??= [];
+    tag = document.createElement('script');
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    tag.addEventListener('load', () => {
+      tagLoaded = true;
+      configureTag();
+    });
+    tag.addEventListener('error', () => {
+      tag?.remove();
+      tag = undefined;
+    });
+    document.head.append(tag);
+  }
+
+  function applyPreference(saved = readPreference(), unavailable = false) {
+    const allowed = saved === 'granted';
+    analyticsWindow[disableKey] = !allowed;
+    if (allowed) {
+      loadTag();
+      configureTag();
+    } else {
+      clearAnalyticsCookies();
+    }
+
+    const settings = document.querySelector<HTMLElement>('[data-analytics-preferences]');
+    if (settings) {
+      const status = settings.querySelector('[data-analytics-status]');
+      const message = unavailable ? settings.dataset.unavailable : allowed ? settings.dataset.on : settings.dataset.off;
+      if (status && message && status.textContent !== message) status.textContent = message;
+      const deny = settings.querySelector<HTMLButtonElement>('[data-analytics-choice="denied"]');
+      if (deny) deny.textContent = allowed ? deny.dataset.withdraw ?? '' : deny.dataset.deny ?? '';
+      settings.hidden = false;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-analytics-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.analyticsChoice === 'granted' ? 'granted' : 'denied';
+      try {
+        localStorage.setItem(preferenceKey, choice);
+      } catch {
+        applyPreference(null, true);
+        return;
+      }
+      applyPreference(choice);
+    });
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === preferenceKey || event.key === null) applyPreference();
+  });
+  window.addEventListener('pageshow', () => applyPreference());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) applyPreference();
+  });
+  applyPreference();
+</script>
+
+<style>
+  .analytics-preferences {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--mint);
+  }
+
+  h2 { margin: 0; font-size: 1rem; color: white; }
+  a { text-decoration: underline; }
+
+  .analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--mint);
+    border-radius: 8px;
+    color: white;
+    font: inherit;
+    font-size: .84rem;
+    cursor: pointer;
+  }
+
+  button:hover { background: var(--green); }
+  :is(a, button):focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+</style>
