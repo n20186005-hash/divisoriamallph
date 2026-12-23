@@ -11,8 +11,8 @@ const tourUrl = 'https://www.viator.com/tours/Luzon/Manila-Chinatown-Nighttime-T
     itinerary and what’s included. For daytime access to the Divisoria Mall building, check
     directly with the mall.
   </p>
-  <a class="btn tour-button" href={tourUrl} rel="sponsored" aria-describedby="night-food-tour-disclosure">
-    Check tour details on Viator
+  <a class="tour-button" href={tourUrl} rel="sponsored" aria-describedby="night-food-tour-disclosure">
+    Check dates &amp; book the evening tour
   </a>
   <p id="night-food-tour-disclosure" class="tour-disclosure">
     We may earn a commission if you book through this link. Viator handles the booking and
@@ -30,6 +30,7 @@ const tourUrl = 'https://www.viator.com/tours/Luzon/Manila-Chinatown-Nighttime-T
     margin: 32px 0;
     padding: clamp(18px, 4vw, 28px);
     border: 2px solid var(--ink);
+    border-top: 5px solid var(--pink-dark);
     background: var(--paper-2);
     box-shadow: 6px 6px 0 var(--mint);
   }
@@ -43,16 +44,27 @@ const tourUrl = 'https://www.viator.com/tours/Luzon/Manila-Chinatown-Nighttime-T
   p { margin: 12px 0; }
 
   .tour-button {
-    padding: 10px 18px;
-    background: var(--green-dark);
+    display: inline-grid;
+    place-items: center;
+    min-height: 64px;
+    min-width: min(280px, 100%);
+    max-width: 100%;
+    padding: 14px 24px;
+    border-radius: 8px;
+    background: var(--pink-dark);
     color: white;
+    font-size: 1.125rem;
+    font-weight: 900;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
     text-align: center;
+    text-decoration: none;
   }
 
   .tour-button:hover { background: var(--ink); }
 
   .tour-button:focus-visible {
-    outline: 3px solid var(--pink-dark);
+    outline: 3px solid var(--ink);
     outline-offset: 3px;
   }
 
