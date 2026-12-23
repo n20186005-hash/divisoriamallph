@@ -28,6 +28,7 @@ export interface Topic {
   metaTitle: string;
   metaDescription: string;
   intro: string;
+  article?: { about: string; image: string };
   sections: TopicSection[];
   faqs: TopicFaq[];
   related: string[];
@@ -50,64 +51,62 @@ export const TOPICS: Topic[] = [
     slug: 'best-food-near-divisoria-mall-binondo-food-crawl',
     cluster: 'food',
     kicker: 'Food & Dining',
-    title: 'Best Food Within a 5–10 Minute Walk of Divisoria Mall (Binondo Food Crawl)',
-    metaTitle: 'Best Food Near Divisoria Mall: Binondo Food Crawl',
+    title: 'Best Food Near Divisoria Mall: A Binondo Food Crawl',
+    metaTitle: 'Binondo Food Crawl from Divisoria Mall | Walking Guide',
     metaDescription:
-      'A walkable Binondo food crawl from Divisoria Mall: dumplings, hopia, siopao and noodles within 5–10 min, with budget, queues and a safe shopping-day route.',
+      'Plan a self-guided Binondo food crawl from Divisoria Mall via Binondo Church, Ongpin, Yuchengco and Carvajal, with food stops, rain options and LRT-1 tips.',
     intro:
-      'Divisoria Mall sits on the edge of Binondo, so a food crawl is a short walk, not a separate trip. The trick is sequencing: Tabora St’s street market is hottest and most crowded by late morning, so shop first, eat second.',
-    sections: [
-      {
-        heading: 'Three “modes” for the crawl',
-        body: ['Treat the crawl as three “modes” rather than a list of restaurants:'],
-        list: [
-          'Refuel mode (quick lunch) — a dumpling or noodle house for a hot, cheap, fast meal between shopping bursts.',
-          'Takeaway mode (pasalubong) — hopia boxes and fried siopao you carry out; buy these last so they don’t get crushed.',
-          'Stroll mode (afternoon tea) — a bakery or milk-tea stop as a calm, air-conditioned cool-down.',
-        ],
-      },
-      {
-        heading: 'Classic Binondo stops (verify on the day)',
-        body: [
-          'These are long-running, widely-known Binondo establishments cited as examples. Hours, prices, and branch status change, so confirm before you go.',
-        ],
-        list: [
-          'Eng Bee Tin (Ongpin St) — the signature Binondo pasalubong: flaky hopia and ube/pandan pastries in gift boxes. Takeaway mode; buy near the end so boxes ride home upright.',
-          'Dong Bei Dumpling — handmade dumplings, a perennial crowd-puller. Refuel mode; expect a queue at peak (no reservations).',
-          'Wai Ying / Wai Ying Fast Food (Carvajal–Ongpin) — Cantonese-style roast meats, pancit, and congee. Popular and busy; good for a shared table.',
-          'Shanghai Fried Siopao (near Binondo Church) — the famous fried siopao stall; cheap, grab-and-go. A perfect one-hand snack while you photograph the church.',
-          'New Po-Heng Lumpia House (Carvajal St) — fresh, wet lumpia rolled to order, a nice contrast to fried stops.',
-        ],
-      },
-      {
-        heading: 'Suggested walking route',
-        body: [
-          'Divisoria Mall → Ongpin → Carvajal → Binondo Church loop (about 45–75 min, food-only; longer if you shop en route).',
-          'Exit the mall toward the Ongpin St frontage, walk Ongpin to the Carvajal pocket for dumplings and lumpia, then continue to Plaza Lorenzo Ruiz and Binondo Church for the fried siopao takeaway. Return toward Tabora St, or hop a jeep or e-trike if your bags are heavy.',
-          'Flow tip: buy takeaway hopia and siopao last, do the sit-down dumpling/noodle lunch in the middle, and keep the church photo stop as the turnaround point so you don’t double-cross the market in the heat.',
-        ],
-      },
-      {
-        heading: 'Crowd & bag-security tips',
-        list: [
-          'Wear a zippered crossbody worn in front. Binondo queues and narrow Ongpin sidewalks are exactly where distraction theft happens — keep only the cash you’ll spend in an easy pocket.',
-          'Split your cash and your bags. Carry shopping and food in two separate totes so a spill or snatch doesn’t cost both; pay in small bills.',
-          'Set a buddy and a meeting point. If you split up, agree on a recognizable milk-tea or bakery meet-up and a time; don’t leave bags unattended while you queue.',
-        ],
-      },
-    ],
+      'Shop around Tabora Street first, then use Binondo Church as the starting point for a free, self-guided food walk. Pick one hot meal, one snack and one takeaway along Ongpin and its side streets. Save room for dumplings, fresh lumpia or a crisp-bottomed siopao.',
+    article: { about: 'Binondo, Manila', image: '/images/binondo-church.jpg' },
+    sections: [],
     faqs: [
       {
-        q: 'How far is the Binondo food strip from Divisoria Mall?',
-        a: 'The Ongpin St corridor begins about a 5–10 minute walk from the mall’s Tabora St frontage; the church and densest cluster are roughly 10–15 minutes on foot.',
+        q: 'Where should I meet friends if we are coming from different directions?',
+        a: 'Use the Binondo Church map pin and agree on a meeting point outside the basilica facing Plaza San Lorenzo Ruiz. Drop a live pin if your group is split between the plaza and Ongpin Street.',
       },
       {
-        q: 'Do I need reservations at Binondo restaurants?',
-        a: 'Generally no — they’re walk-in. Famous spots like Dong Bei and Wai Ying can mean a 20–40 minute wait on weekends and holidays, so go early or on a weekday.',
+        q: 'How far is the food crawl from Divisoria Mall?',
+        a: 'It is a neighborhood walk from the Tabora Street mall to Binondo Church. Walking time varies with the mall exit, street traffic and crossings. Route to the church first, then navigate to individual shops from there.',
       },
       {
-        q: 'What’s a realistic food budget?',
-        a: 'Ballpark ₱100–₱300 per person for a dumpling/noodle meal, ₱50–₱200 for hopia boxes, and ₱30–₱80 for fried siopao — confirm per shop, as prices change.',
+        q: 'Do I need reservations?',
+        a: 'Plan on counter service or walk-in seating and check directly with your chosen restaurant for a large group. Agree on a substitute before you queue so one full dining room does not stall the whole walk.',
+      },
+      {
+        q: 'How much should I budget?',
+        a: 'Check the day’s menus and add the price of a shared main, snacks and any takeaway boxes separately. Set aside return fare before ordering, and ask which dishes are priced per piece, plate or order.',
+      },
+      {
+        q: 'Can I pay by card or e-wallet?',
+        a: 'Ask before ordering. Bring small peso bills for counters where electronic payment is unavailable or a connection drops. Confirm the amount and recipient before sending a QR payment.',
+      },
+      {
+        q: 'Can I eat here with a peanut or shellfish allergy?',
+        a: 'Ask about peanuts and shellfish in toppings, sauces and fillings, and whether preparation equipment or oil is shared. Skip a dish if staff cannot confirm that it meets your needs.',
+      },
+      {
+        q: 'Can a vegetarian or halal diner join this walk?',
+        a: 'Yes, if the group plans a suitable meal in advance. Ask about meat stock, lard, oyster sauce and shared cookware. If you require halal certification, check that it covers the specific branch before relying on it.',
+      },
+      {
+        q: 'What should I do if Carvajal is too crowded or wet?',
+        a: 'Skip the alley and choose one stop on the main street. For a longer downpour, switch to an indoor meal at Lucky Chinatown if you can reach it safely. Reschedule the outdoor section when official warnings or flooded streets make walking unsafe.',
+      },
+      {
+        q: 'Which LRT-1 station should I use?',
+        a: 'Choose Carriedo if you want to approach Ongpin from Santa Cruz. Choose Doroteo Jose for a Divisoria-first plan via the Recto side. Check LRMC service notices if you expect to return after dinner.',
+      },
+      {
+        q: 'How do I keep hopia or siopao in good condition on the way home?',
+        a: 'Buy boxed pastries near the end and carry them flat above your shopping bags. Eat a fried siopao while it is still crisp if you can, and follow the shop’s storage instructions for takeaway fillings.',
+      },
+      {
+        q: 'Can I do the route with a stroller or wheelchair?',
+        a: 'Pick one dining room and check step-free access with that branch before going. Use the wider streets where possible, skip the narrowest lane if it is blocked, and give yourself time to choose an easier crossing.',
+      },
+      {
+        q: 'Is the optional evening tour a ticket to Divisoria Mall?',
+        a: 'The paid tour is a guided evening outing in Divisoria Market and Binondo. You can follow the daytime walk on this page independently. For daytime access to the mall building, ask the mall directly.',
       },
     ],
     related: [

@@ -10,6 +10,7 @@ const { topic } = Astro.props;
 
 const canonical = `${SITE}/${topic.slug}/`;
 const breadcrumbId = `${canonical}#breadcrumb`;
+const articleImage = topic.article ? new URL(topic.article.image, SITE).href : undefined;
 
 const ANCHOR_LABELS: Record<string, string> = {
   'quick-info': 'Quick Info',
@@ -35,10 +36,22 @@ const jsonLd = {
       name: topic.metaTitle,
       description: topic.metaDescription,
       isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website` },
-      about: { '@type': 'TouristAttraction', '@id': `${SITE}/#mall` },
+      ...(topic.article
+        ? { mainEntity: { '@id': `${canonical}#article` } }
+        : { about: { '@type': 'TouristAttraction', '@id': `${SITE}/#mall` } }),
       breadcrumb: { '@id': breadcrumbId },
       inLanguage: 'en',
     },
+    ...(topic.article ? [{
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: topic.title,
+      description: topic.metaDescription,
+      image: articleImage,
+      about: { '@type': 'Place', name: topic.article.about },
+      mainEntityOfPage: { '@id': `${canonical}#webpage` },
+      inLanguage: 'en',
+    }] : []),
     {
       '@type': 'BreadcrumbList',
       '@id': breadcrumbId,
@@ -67,11 +80,12 @@ const jsonLd = {
     <title>{topic.metaTitle}</title>
     <meta name="description" content={topic.metaDescription} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={topic.article ? 'article' : 'website'} />
     <meta property="og:title" content={topic.metaTitle} />
     <meta property="og:description" content={topic.metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Divisoria Mall" />
+    {articleImage && <meta property="og:image" content={articleImage} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

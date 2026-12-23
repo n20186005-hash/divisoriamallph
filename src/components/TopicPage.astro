@@ -12,6 +12,7 @@ const { topic } = Astro.props;
   <h1>{topic.title}</h1>
   <p class="lede">{topic.intro}</p>
 
+  <slot name="guide">
   {
     topic.sections.map((section) => (
       <section class="topic-section">
@@ -27,8 +28,7 @@ const { topic } = Astro.props;
       </section>
     ))
   }
-
-  <slot />
+  </slot>
 
   <section class="topic-faq">
     <h2>Frequently asked questions</h2>
