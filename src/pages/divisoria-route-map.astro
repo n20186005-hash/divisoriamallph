@@ -1,0 +1,201 @@
+---
+import '../styles/global.css';
+const routes = [
+  {
+    name: 'Pamana ng Binondo', color: '#98401e', id:'binondo',
+    plan:'2–3 oras · Maglakad mula Tabora hanggang Escolta',
+    tip:'Para sa mahilig sa arkitektura. Magaan ang dalhin para makatawid nang maayos sa Juan Luna. Walang kailangang i-book. Kung may misa, tingnan ang kampanaryo mula sa plaza.',
+    stops:[
+      ['Divisoria Mall','Umaga · 30–45 min','Magsimula sa 866 Tabora. Libre ang pasok. Pumili ng isang hanay ng tela at ihambing ang presyo kada yarda bago lumabas.','/'],
+      ['Plaza Lorenzo Ruiz','Lakad 15–25 min · 15 min','Dumaan sa Juan Luna patungong timog. Sa umaga, hanapin sa libreng pampublikong plaza ang tanaw sa harapan ng simbahan.','/plaza-lorenzo-ruiz-arch/'],
+      ['Binondo Church','Lakad 2–5 min · 15–25 min','Tumawid sa tawiran. Bago magtanghali, silipin ang kisame kung bukas. Libre ang pagpasok. Takpan ang balikat at manahimik.','/binondo-church-guide/'],
+      ['Escolta','Lakad 10–20 min · 30–45 min','Sundan ang Quintin Paredes patimog at kumaliwa sa Escolta. Bago mananghalian, ikumpara ang mga bintana ng mga lumang gusali mula sa bangketa. Libre ito.','/escolta-heritage-walk/']
+    ]
+  },
+  {
+    name:'Bakawan sa Freedom Island', color:'#13644f', id:'bakawan',
+    plan:'5–7 oras · Tabora → Las Piñas–Parañaque Wetland Park → Maynila',
+    tip:'Para sa tahimik na pagmamasid ng ibon. Kumpirmahin muna sa DENR ang pahintulot, bayad, pasukan at bukas na bahagi ng daan. Iisang pagbisita ang tatlong hinto. Sundin ang pagkakasunod na itatakda ng tagapangasiwa.',
+    stops:[
+      ['Pasukan ng Freedom Island','Kotse 45–90 min · 15–30 min','Piliin ang unang pinayagang oras sa umaga. Magpatala at itanong kung saan puwedeng maghintay ang sundo. Huwag magpababa sa expressway.'],
+      ['Mga lawa sa Freedom Island','Lakad 5–15 min · 30–45 min','Habang malamig pa, magmasid mula sa daan sa tabi ng magkakadugtong na lawa. Dalhin ang binoculars para hindi kailangang lumapit sa mga ibon.'],
+      ['Mangrove Boardwalk','Lakad 10–20 min · 25–40 min','Bago uminit, tingnan ang mga ugat sa pagitan ng tubig at putik. Kung sarado ang tulay, bumalik sa pasukan. Maglaan ng 20–30 min pabalik sa sundo at 60–120 min pauwi.']
+    ],
+    source:['Makipag-ugnayan sa DENR–NCR','https://ncr.denr.gov.ph/directory-of-officials/']
+  },
+  {
+    name:'Dapithapon sa Manila Bay', color:'#17577f', id:'pasay',
+    plan:'4–6 oras · Tabora → Pasay → Maynila',
+    tip:'Para sa gustong kunan ng larawan ang paglubog ng araw sa kanluran. Umalis nang may dalawang oras o higit pa bago lumubog ang araw. Walang kailangang bilhing tiket para lang matanaw ang look.',
+    stops:[
+      ['SM Mall of Asia','Kotse 40–90 min · 20–30 min','Sa hapon, magpababa sa mall at magtakda ng tagpuan sa loob bago dumiretso sa baybayin. Libre ang pasok.'],
+      ['SM By the Bay','Lakad 10–20 min · 30–50 min','Tumawid sa tamang tawiran sa Seaside Boulevard. Habang maliwanag pa, pumili ng puwesto sa libreng pasyalan na malayo sa tilamsik ng alon.'],
+      ['MOA Eye','Lakad 5–10 min · 20–40 min','Sa takipsilim, isama ang gulong sa larawan mula sa labas. May bayad ang pagsakay. Suriin muna ang operasyon sa takilya. Kapag kumidlat, bumalik sa mall. Maglaan ng 60–120 min pauwi.']
+    ],
+    source:['Gabay ng Lungsod ng Pasay','https://pasay.gov.ph/tourism-spots/sm-by-the-bay-amusement-park/']
+  },
+  {
+    name:'Tatlong museo para sa pamilya', color:'#82416a', id:'museo',
+    plan:'5–7 oras · Tabora → Ermita → Maynila',
+    tip:'Para sa batang mahilig maghanap ng detalye. Libre ang tatlong pambansang museo. Tingnan muna ang oras at patakaran para sa grupo. Iwan sa tuluyan ang malalaking pinamili at maglaan ng pahinga sa labas ng mga galeriya.',
+    stops:[
+      ['National Museum of Fine Arts','Kotse 20–45 min · 40–60 min','Sa umaga, pumili ng isang malaking pinta. Maghanap ng tatlong detalyeng hindi agad napansin mula sa malayo.'],
+      ['National Museum of Anthropology','Lakad 10–15 min · 40–60 min','Bago mananghalian, sundan ang mga tawiran patimog. Hanapin ang mga habi at ihambing ang mga hugis sa telang nakita sa Tabora.'],
+      ['National Museum of Natural History','Lakad 10–20 min · 60–90 min','Pagkatapos kumain, tumuloy sa kabilang panig ng Agrifina Circle. Hanapin ang Tree of Life sa gitna. Kung pagod na ang bata, ito lang ang piliin. Maglaan ng 30–60 min pauwi.']
+    ],
+    source:['Oras at pagpapareserba sa museo','https://reservation.nationalmuseum.gov.ph/reservation/book/region-museum']
+  },
+  {
+    name:'Buhay sa bukid sa Villa Escudero', color:'#865312', id:'bukid',
+    plan:'11–14 oras · Maynila → Tiaong, Quezon → Maynila',
+    tip:'Para sa may hiwalay na araw para sa niyugan. Magpareserba ng day tour at hiwalay na kumpirmahin ang sasakyan at sundo. Iisang bayad ang batayan ng pagbisita. Alamin kung anong mga gawain ang kasama sa napiling petsa.',
+    stops:[
+      ['Museo ng Villa Escudero','Kotse 2½–4 oras · 40–60 min','Umalis sa Maynila nang madaling-araw. Pagkatapos magpatala sa umaga, simulan sa koleksiyon ng pamilya at magtanong tungkol sa kasaysayan ng plantasyon.'],
+      ['Niyugan ng plantasyon','Kariton 10–25 min · 15–30 min','Bago mananghalian, pumila sa sakayan ng kariton na hila ng kalabaw. Pansinin ang mga hanay ng puno sa daan patungo sa kainan.'],
+      ['Labasin Waterfalls Restaurant','Lakad 5–15 min · 60–90 min','Sa tanghali, magsuot ng sapin sa paang hindi madulas. Kapag maulan, itanong ang alternatibong kainan. Maglaan ng 30–45 min sa pagbalik sa kotse at 3–4 oras pabalik sa Maynila.']
+    ],
+    source:['Day tour ng Villa Escudero','https://shop.villaescudero.com/']
+  }
+]
+const title = 'Divisoria Mall | Mapa ng 5 ruta mula sa Tabora'
+const desc = 'Pumili ng lakad sa Binondo, museo, bakawan, Manila Bay o araw sa bukid. Tingnan ang oras ng biyahe at kailangang ipareserba mula sa Divisoria Mall.'
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const pins = [
+  [148,79,'Binondo','M88 40 Q110 80 148 79'],
+  [92,303,'Freedom Island','M88 40 C42 90 105 194 92 303'],
+  [114,224,'Pasay','M88 40 Q90 178 114 224'],
+  [161,147,'Ermita','M88 40 Q113 125 161 147'],
+  [204,367,'Tiaong','M88 40 C127 42 147 52 183 44 Q270 38 263 200 Q262 342 204 367']
+] as const
+---
+<!doctype html>
+<html lang="fil-PH">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={desc}/>
+  <link rel="canonical" href={canonical}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={desc}/>
+  <meta property="og:url" content={canonical}/>
+  <link rel="icon" href="/icons/favicon.svg"/>
+</head>
+<body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/#top" aria-label="Bumalik sa itaas">
+          <img src="/logo.svg" alt="Divisoria Mall Guide" width="420" height="96" />
+        </a>
+        <nav class="nav-links" aria-label="Pangunahing nabigasyon">
+          <a href="/#quick-info">Oras</a>
+          <a href="/#gabay">Gabay</a>
+          <a href="/#biyahe">Biyahe</a>
+          <a href="/#kain">Kain</a>
+          <a href="/#malapit">Malapit</a>
+          <a href="/#faq">FAQ</a>
+          <a class="map-pill" href="https://maps.app.goo.gl/L8eri2PCFLhADxDk9" target="_blank" rel="noopener noreferrer">Buksan ang mapa ↗</a>
+        </nav>
+      </div>
+    </header>
+
+
+<main class="container">
+  <div class="intro">
+    <div>
+      <span class="eyebrow">866 Tabora · Maynila</span>
+      <h1 class="section-title">Mapa ng 5 ruta mula sa Divisoria Mall</h1>
+      <p>May dalawa o tatlong oras ka pa pagkatapos mamili? Kayang lakarin ang Binondo. Kung may kalahating araw, pumili sa mga museo, bakawan o paglubog ng araw sa Manila Bay. Ilaan ang isang buong araw sa bukid sa Tiaong.</p>
+      <p>Pumili ng isang ruta. Tantiya ang oras kasama ang paghihintay at pahinga. Maliban sa lakad sa Escolta, kasama rin ang balik sa Maynila. Dagdagan ang palugit sa matinding trapiko.</p>
+      <nav aria-label="Pumili ng ruta">
+        {routes.map((r,i)=><a href={'#'+r.id} style={{'--tone':r.color}}><b>{i+1}</b>{r.name}</a>)}
+      </nav>
+    </div>
+    <figure>
+      <svg width="280" height="414" viewBox="0 0 280 414" role="img" aria-label="Mula sa Tabora, nasa timog-silangan ang Binondo Church at Ermita. Sa baybayin sa timog ang Pasay at Freedom Island. Mas malayo sa timog-silangan ang Tiaong.">
+        <rect width="280" height="414" fill="#d0e8ea"/>
+        <path d="M41 0Q35 65 51 104 T69 217 Q68 264 52 290 T21 414 H280 V0Z" fill="#fff8e8"/>
+        <path d="M0 96 Q65 118 119 103 T280 104" fill="none" stroke="#a9d6dd" stroke-width="7"/>
+        <g fill="#285767" font-style="italic" font-size="15"><text x="8" y="177">Manila</text><text x="16" y="196">Bay</text></g>
+        <g stroke="#45898f" fill="none" stroke-width="2"><path d="M9 209q6-6 12 0t12 0t12 0m-36 8q6-6 12 0t12 0t12 0"/></g>
+        <path d="M249 36 l8-23 8 23-8-6z" fill="#17332c"/><text x="251" y="54">N</text>
+        {pins.map((p,i)=><path d={p[3]} fill="none" stroke={routes[i].color} stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/>)}
+        <circle cx="88" cy="40" r="7" fill="#a81f5b"/><text x="61" y="23">Divisoria Mall</text>
+        {pins.map(([x,y,label],i)=><g transform={`translate(${x} ${y})`}>
+          <circle r="14" fill={routes[i].color}/><text y="5" text-anchor="middle" fill="white">{i+1}</text>
+          <text x={i===4?-18:19} y="5" text-anchor={i===4?'end':'start'} stroke="#fff8e8" stroke-width="5" paint-order="stroke">{label}</text>
+        </g>)}
+        <g stroke="#527044" stroke-width="3" fill="none"><path d="M88 389q12-19 7-38m-19 9q10-16 19-9q9-14 23 2m-34 17q0-14 11-19q12 0 15 14"/></g>
+      </svg>
+      <figcaption>Mga direksiyon lamang. Hindi ayon sa sukat. Gamitin ang <a href="https://maps.app.goo.gl/L8eri2PCFLhADxDk9">pin ng Divisoria Mall</a> para sa simula.</figcaption>
+    </figure>
+  </div>
+  {routes.map((r,i)=><section id={r.id} style={{'--tone':r.color}}>
+    <h2>{i+1}. {r.name}</h2>
+    <strong>{r.plan}</strong>
+    <p>{r.tip}</p>
+    <ol>{r.stops.map(([name,time,tip,link])=><li>
+      <h3>{link?<a href={link} hreflang={link==='/'?'fil':'en'}>{name}{link!=='/'?' ↗ (Ingles)':''}</a>:name}</h3>
+      <strong>{time}</strong><p>{tip}</p>
+    </li>)}</ol>
+    {r.source&&<a href={r.source[1]}>{r.source[0]} ↗</a>}
+  </section>)}
+  <section>
+    <h2>Bago umalis sa Tabora</h2>
+    <p>Mas maginhawang maglakad nang maaga sa mga buwang malamig at tuyo, Disyembre hanggang Pebrero. Sa tag-ulan, Hunyo hanggang Nobyembre, tingnan ang <a href="https://www.pagasa.dost.gov.ph/">babala ng PAGASA</a>. Ipagpaliban ang biyahe kapag baha.</p>
+    <p>Kung LRT-1 ang sakay, tingnan ang <a href="https://lrmc.ph/newsroom/news-releases/">abiso ng LRMC</a> at ang <a href="/lrt-1-doroteo-jose-exit/" hreflang="en">gabay mula Doroteo Jose (Ingles)</a>. Hindi katabi ng istasyon ang mall. Maghanda ng barya para sa jeep at magtanong muna kung tumatanggap ng card ang tindahan.</p>
+    <p>I-save ang mapa at kumpirmasyon kahit walang internet. Kung galing sa ibang bansa, tingnan ang visa para sa iyong pasaporte at magtago ng hiwalay na kopya ng mga dokumento at seguro. Suriin ang boltahe at hugis ng saksakan bago mag-charge.</p>
+    <p>Isara ang bag at isuot sa harap sa mataong bangketa. Magtakda ng tagpuan bago maghiwalay. Sa emerhensiya, tumawag sa <a href="https://pcssd.gov.ph/emergency">911</a>.</p>
+  </section>
+  <section id="faq">
+    <h2>Mga tanong sa pagpili ng ruta</h2>
+    <h3>Pareho ba ang Divisoria Mall at 168 Shopping Mall?</h3>
+    <p>Magkaiba. Ang simula ng mapa ay 866 Tabora. Ang 168 Shopping Mall ay nasa 918 Soler. Ipakita sa drayber ang pangalan at kalye.</p>
+    <h3>Alin ang kaya sa isang oras?</h3>
+    <p>Mula sa labas ng mall, maglakad hanggang Plaza Lorenzo Ruiz at tingnan ang simbahan mula roon. Laktawan ang Escolta kung kailangan pang bumalik.</p>
+    <h3>Puwede bang dumiretso sa bakawan nang walang kumpirmasyon?</h3>
+    <p>Hintayin ang sagot ng DENR. Limitado ang pagpasok at maaaring may kumpuni sa <a href="https://ncr.denr.gov.ph/news-events/denr-ncr-cdd-pamo-isinaayos-ang-mga-boardwalk-sa-las-pinas-paranaque-wetland-park/">daan sa bakawan</a>. Piliin ang Pasay kung tanawin ng dagat ang habol.</p>
+    <h3>Saan dadalhin ang bata kapag umulan?</h3>
+    <p>Kung ligtas ang biyahe, dumiretso sa National Museum of Natural History. Magkakahiwalay ang mga gusali kaya may lakad sa labas kapag lilipat.</p>
+    <a href="/#malapit">← Bumalik sa mga kalapit na pasyalan</a>
+  </section>
+</main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <img src="/logo.svg" alt="Divisoria Mall Guide" width="420" height="96" loading="lazy" />
+          <p><strong>Hindi ito opisyal na website ng Divisoria Mall.</strong> Independent travel at shopping guide ito; maaaring magbago ang hours, parking, routes, presyo at tenant details. I-verify ang time-sensitive na impormasyon bago bumiyahe.</p>
+        </div>
+        <div class="footer-badge">Made for Manila explorers</div>
+        <div>
+          <a href="/#credits-title">Mga sanggunian at kredito</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header{position:static}
+  .intro,ol{grid-template-columns:minmax(0,1fr)}
+  main{max-width:980px;padding:48px 0;overflow-wrap:anywhere}
+  .intro,ol{display:grid;gap:24px;align-items:center}
+  .intro h1{font-size:clamp(2.35rem,5vw,4rem)}
+  figure{margin:auto;max-width:100%;width:356px;background:var(--paper-2);border-radius:18px;box-shadow:var(--shadow)}
+  svg{width:100%;height:auto;border-radius:18px 18px 0 0;font:bold 15px Arial;fill:var(--ink)}
+  figcaption{padding:16px}
+  p{margin:10px 0 20px}
+  main a,.footer a{text-decoration:underline;text-underline-offset:3px;font-weight:bold}
+  nav a{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px dashed var(--tone);color:var(--tone);text-decoration:none}
+  b{flex:none;width:30px;text-align:center;border-radius:50%;line-height:30px;background:var(--tone);color:white}
+  section{margin-top:44px;border-top:4px solid var(--tone,var(--green));padding:24px 0}
+  h2{font:bold clamp(1.8rem,4vw,2.6rem)/1.12 Georgia;color:var(--tone,var(--green-dark));margin-bottom:12px}
+  h3{font-size:1.2rem;font-weight:bold;margin:12px 0 4px}
+  ol{counter-reset:step;align-items:stretch;gap:12px;margin:20px 0}
+  li{background:var(--paper-2);padding:20px;border-radius:12px}
+  li:before{counter-increment:step;content:'HINTO 0' counter(step);font:bold 14px Arial;letter-spacing:2px;color:var(--tone)}
+  li p{margin-bottom:0}
+  a:focus-visible{outline:3px solid var(--pink-dark);outline-offset:3px;box-shadow:0 0 0 3px white}
+  @media(min-width:760px){.intro{grid-template-columns:1fr 38%}ol{grid-template-columns:repeat(2,1fr)}}
+  @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}}
+</style>
